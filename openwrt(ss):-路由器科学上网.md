@@ -70,11 +70,11 @@ opkg install ipset
 
 __对应的更改的是 `/etc/firewall.user` 文件__
 ```bash
-#创建名为gfwlist，格式为iphash的集合
+# 创建名为gfwlist，格式为iphash的集合
 ipset -N gfwlist iphash
-#匹配gfwlist中ip的nat流量均被转发到shadowsocks端口
+# 匹配gfwlist中ip的nat流量均被转发到shadowsocks端口
 iptables -t nat -A PREROUTING -p tcp -m set --match-set gfwlist dst -j REDIRECT --to-port 1080
-#匹配gfwlist中ip的本机流量均被转发到shadowsocks端口
+# 匹配gfwlist中ip的本机流量均被转发到shadowsocks端口
 iptables -t nat -A OUTPUT -p tcp -m set --match-set gfwlist dst -j REDIRECT --to-port 1080
 ```
 
@@ -98,7 +98,7 @@ scp dnsmasq_list.conf root@192.168.1.1:~/etc/dnsmasq.d/
 ```
 
 其中，dnsmasq_list.conf 的格式为
-```
+```bash
 # 使用不受污染的DNS解析该域名,可以将此IP改为自己使用的DNS服务器
 server=/google.com/127.0.0.1#5353
 # 将解析出来的IP保存到名为gfwlist的ipset表中
